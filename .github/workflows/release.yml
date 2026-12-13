@@ -1,0 +1,36 @@
+name: Release on Tag
+
+on:
+  push:
+    tags:
+      - '*'
+
+jobs:
+  release:
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v4
+        with:
+          go-version: '1.27'
+
+      - name: Build binary
+        run: |
+          # Strip symbols (-s) and DWARF debug info (-w) for smaller binary
+          LDFLAGS="-s -w"
+          # Inject build information
+          LDFLAGS="$LDFLAGS -X main.Version=${{ github.ref_name }}"
+          LDFLAGS="$LDFLAGS -X main.GitCommit=$(git rev-parse HEAD)"
+          LDFLAGS="$LDFLAGS -X main.BuildDate=$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+
+          go build \
+            -ldflags "$LDFLAGS" \
+            -o "./bookkeeper" \
+            "./cmd/bookkeeper"
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: ./bookkeeper
