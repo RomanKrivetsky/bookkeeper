@@ -15,21 +15,6 @@ updates:
     # Limit open PRs to avoid clutter
     open-pull-requests-limit: 10
 
-  # Go version updates
-  - package-ecosystem: "go-version"
-    directory: /
-    schedule:
-      interval: "weekly"
-    # Automatically merge patch updates
-    allow:
-      - dependency-type: "direct"
-        dependency-name: "*"
-        update-types: ["version-update:semver-patch"]
-    # Automatically rebase PRs to keep them up-to-date
-    rebase-strategy: "auto"
-    # Limit open PRs to avoid clutter
-    open-pull-requests-limit: 10
-
   # Go module dependency updates
   - package-ecosystem: "gomod"
     directory: /
