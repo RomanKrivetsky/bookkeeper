@@ -5,10 +5,12 @@ import (
 	"fmt"
 )
 
+const unknownValue = "unknown"
+
 var (
-	Version   = "unknown"
-	GitCommit = "unknown"
-	BuildDate = "unknown"
+	Version   = unknownValue
+	GitCommit = unknownValue
+	BuildDate = unknownValue
 )
 
 func main() {
@@ -16,7 +18,11 @@ func main() {
 	flag.Parse()
 
 	if *showVersion {
-		fmt.Printf("bookkeeper v%s (Git commit: %s, build date: %s)\n", Version, GitCommit, BuildDate)
+		versionPrefix := "v"
+		if Version == unknownValue {
+			versionPrefix = ""
+		}
+		fmt.Printf("BookKeeper %s%s (Git commit: %s, build date: %s)\n", versionPrefix, Version, GitCommit, BuildDate)
 		return
 	}
 

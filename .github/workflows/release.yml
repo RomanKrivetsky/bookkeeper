@@ -34,3 +34,12 @@ jobs:
         uses: softprops/action-gh-release@v1
         with:
           files: ./bookkeeper
+
+      - name: Trigger tap repo formula update
+        run: |
+          curl --fail \
+            --request POST \
+            --header "Authorization: token ${{ secrets.HOMEBREW_TAP_TOKEN }}" \
+            --header "Accept: application/vnd.github+json" \
+            --data '{"event_type":"update-formula","client_payload":{"version":"${{ github.ref_name }}"}}' \
+            https://api.github.com/repos/RomanKrivetsky/homebrew-bookkeeper/dispatches
